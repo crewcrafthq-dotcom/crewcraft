@@ -6,6 +6,7 @@ import { sendAppEmail } from '@/lib/email/send';
 import { paymentFailedEmailHtml } from '@/lib/email/templates';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getStripe } from '@/lib/stripe';
+import { invoiceSubscriptionId } from '@/lib/stripe-invoice';
 
 export const runtime = 'nodejs';
 
@@ -137,12 +138,17 @@ export async function POST(request: NextRequest) {
       case 'invoice.payment_failed': {
         const invoice = event.data.object as Stripe.Invoice;
         const customerId = invoice.customer as string;
-        const subscriptionId = (invoice as { subscription?: string | null }).subscription ?? null;
+        const subscriptionId = invoiceSubscriptionId(invoice);
         if (!customerId) break;
 
         // Card-on-file failures only. A one-off invoice isn't a subscription
         // lapsing and must not start a grace window.
         if (!subscriptionId) break;
+
+        // A decline on the very first payment is a signup that never happened,
+        // not a renewal lapsing: checkout already told them, and there is no
+        // Pro access to extend.
+        if (invoice.billing_reason === 'subscription_create') break;
 
         // The failed invoice IS the signal, so the window opens here rather
         // than off whatever status we happen to read back: Stripe doesn't
@@ -201,7 +207,7 @@ export async function POST(request: NextRequest) {
       case 'invoice.payment_succeeded': {
         const invoice = event.data.object as Stripe.Invoice;
         const customerId = invoice.customer as string;
-        const subscriptionId = (invoice as { subscription?: string | null }).subscription ?? null;
+        const subscriptionId = invoiceSubscriptionId(invoice);
         if (!customerId || !subscriptionId) break;
         const sub = await stripe.subscriptions.retrieve(subscriptionId);
         await syncByCustomer(customerId, {
