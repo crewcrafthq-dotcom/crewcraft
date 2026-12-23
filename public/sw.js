@@ -8,7 +8,8 @@
  *   2. shows an offline fallback for page navigations when the network is down
  * Everything else passes straight through to the network.
  */
-const VERSION = 'v1';
+// Bump to purge every phone's cache. v2: v1 could hold failed (404) script files.
+const VERSION = 'v2';
 const STATIC_CACHE = `toolbelt-static-${VERSION}`;
 const OFFLINE_URL = '/offline';
 const PRECACHE = [OFFLINE_URL, '/icon-512.png', '/icon.svg'];
@@ -54,8 +55,13 @@ self.addEventListener('fetch', (event) => {
         (hit) =>
           hit ||
           fetch(request).then((res) => {
-            const copy = res.clone();
-            caches.open(STATIC_CACHE).then((c) => c.put(request, copy));
+            // Only ever keep good responses. A script that 404s once mid-deploy
+            // would otherwise be served from here forever, leaving the page
+            // with no working buttons on that phone.
+            if (res.ok) {
+              const copy = res.clone();
+              caches.open(STATIC_CACHE).then((c) => c.put(request, copy));
+            }
             return res;
           }),
       ),
