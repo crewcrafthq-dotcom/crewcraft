@@ -6,7 +6,7 @@ import { LIVE_TOOL_COUNT } from '@/lib/marketing';
 
 import { BeforeAfter } from './BeforeAfter';
 import { WatchDemoButton } from './DemoModal';
-import { MobileMenu } from './MobileMenu';
+import { MobileMenuButton } from './MobileMenu';
 import { StartFreeButton, TrustLine } from './StartFree';
 import { ToolbeltLockup } from './ToolbeltLockup';
 
@@ -15,7 +15,7 @@ import { ToolbeltLockup } from './ToolbeltLockup';
  * where six links + Log in + Start free no longer fit on one line; the mobile
  * menu always shows the full list.
  */
-const NAV: { label: string; href: string; lgOnly?: boolean }[] = [
+export const NAV: { label: string; href: string; lgOnly?: boolean }[] = [
   { label: 'How it works', href: '#how' },
   { label: 'Your trade', href: '#trades' },
   { label: 'Apps', href: '#apps' },
@@ -67,7 +67,7 @@ export function Hero() {
               Log in
             </Link>
             <StartFreeButton size="md" label="Start free" withArrow={false} className="hidden sm:inline-flex" />
-            <MobileMenu links={NAV} />
+            <MobileMenuButton />
           </div>
         </nav>
 

@@ -66,7 +66,8 @@ export function Body() {
 
       <p>
         See it draft a real job: <a href="/#try">try it on the homepage</a>, no account needed.
-        For the manual-first version of what a good estimate includes,
+        HVAC contractors can start with the <a href="/for/hvac">HVAC estimating app</a>. For the
+        manual-first version of what a good estimate includes,
         <a href="/blog/how-to-write-an-hvac-estimate">how to write an HVAC estimate</a> and
         <a href="/blog/best-estimate-software-for-contractors">best estimate software for
         contractors</a> both go deeper on what to look for.

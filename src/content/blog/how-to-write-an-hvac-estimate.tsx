@@ -10,6 +10,23 @@ export const meta: PostMeta = {
   readingMinutes: 6,
   topic: 'How-to',
   trade: 'hvac',
+  faq: [
+    {
+      q: 'What should an HVAC estimate include?',
+      a:
+        'The job in one plain sentence, then separate lines for labor, equipment and extras such as haul-off or a crane. Put your assumptions in writing and end with a way to e-sign and pay a deposit.',
+    },
+    {
+      q: 'Why break an HVAC price into lines?',
+      a:
+        'Because a single line such as “AC replacement — $2,910” invites price comparison. Broken out, it reads as exactly what you are actually doing.',
+    },
+    {
+      q: 'Should repairs be quoted as carefully as replacements?',
+      a:
+        'Yes. Capacitors, blower motors and refrigerant charges tend to get written up sloppier because they feel small, but a clean repair estimate is how a one-time customer becomes a maintenance-plan customer.',
+    },
+  ],
 };
 
 export function Body() {
@@ -68,7 +85,7 @@ export function Body() {
       </p>
 
       <p>
-        Three free estimates, no card: <a href="/for/hvac">start with Toolbelt for HVAC</a>. For
+        Three free estimates, no card: <a href="/for/hvac">start with the HVAC estimate app</a>. For
         the software side of this, see <a href="/blog/hvac-estimate-software">HVAC estimate
         software</a>, and if you send estimates from the truck between calls,
         <a href="/blog/estimates-from-the-truck">this one’s about exactly that morning</a>.

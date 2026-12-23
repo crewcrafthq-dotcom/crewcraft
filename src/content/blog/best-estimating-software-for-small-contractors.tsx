@@ -102,7 +102,9 @@ export function Body() {
       </p>
       <p>
         Want to run that test on Toolbelt? <a href="/#try">Type a real job on the homepage</a> and
-        watch what comes back &mdash; no account needed to see it work.
+        watch what comes back &mdash; no account needed to see it work. If you run HVAC calls,
+        the <a href="/for/hvac">HVAC estimate app</a> page covers changeouts, repairs, and
+        tune-ups.
       </p>
     </>
   );

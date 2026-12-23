@@ -10,6 +10,23 @@ export const meta: PostMeta = {
   readingMinutes: 6,
   topic: 'How-to',
   trade: 'roofing',
+  faq: [
+    {
+      q: 'How should a roofing estimate be priced?',
+      a:
+        'By the square. Price tear-off labor and shingles per square, with flashing and decking as their own lines. It is what an adjuster expects to see, and it makes your number defensible.',
+    },
+    {
+      q: 'Should a roofing estimate include photos?',
+      a:
+        'Yes. “Storm damage to the north slope” is an opinion; a captioned photo of the hail hits is documentation. Show whatever can be shown instead of described.',
+    },
+    {
+      q: 'Should insurance-covered work be separated from the rest?',
+      a:
+        'Yes. Code-required upgrades, extra decking and disposal fees get argued about most, so name them separately from the base tear-off. That gives you something concrete to point to.',
+    },
+  ],
 };
 
 export function Body() {

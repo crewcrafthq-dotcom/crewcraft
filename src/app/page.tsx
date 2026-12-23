@@ -4,8 +4,9 @@ import { AppLineup } from '@/components/marketing/AppLineup';
 import { DemoModal } from '@/components/marketing/DemoModal';
 import { Faq } from '@/components/marketing/Faq';
 import { FinalCta } from '@/components/marketing/FinalCta';
-import { Hero } from '@/components/marketing/Hero';
+import { Hero, NAV } from '@/components/marketing/Hero';
 import { HowItWorks } from '@/components/marketing/HowItWorks';
+import { MobileMenuPanel } from '@/components/marketing/MobileMenu';
 import { OutputShowcase } from '@/components/marketing/OutputShowcase';
 import { Pain } from '@/components/marketing/Pain';
 import { Pricing } from '@/components/marketing/Pricing';
@@ -93,6 +94,7 @@ export default async function LandingPage() {
         <Reveal><FinalCta /></Reveal>
         <SiteFooter />
       </div>
+      <MobileMenuPanel links={NAV} />
       <DemoModal />
       <StickyCtaBar />
       <ScrollDepth />

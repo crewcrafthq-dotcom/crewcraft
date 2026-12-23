@@ -303,3 +303,8 @@
   color: rgb(var(--ink));
   font-weight: 500;
 }
+
+/* Landing mobile menu is a CSS toggle (MobileMenu.tsx) — lock scroll behind it. */
+html:has(#mobile-menu:checked) {
+  overflow: hidden;
+}

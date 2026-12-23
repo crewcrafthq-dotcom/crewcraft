@@ -9,6 +9,23 @@ export const meta: PostMeta = {
   published: '2026-08-29',
   readingMinutes: 6,
   topic: 'FAQ',
+  faq: [
+    {
+      q: 'Why do contractors end up writing estimates at night?',
+      a:
+        'Because writing one takes focus, and a job site does not give you much between calls. So it gets pushed to after dinner and done tired, from memory. It is a tool problem, not a discipline problem.',
+    },
+    {
+      q: 'Is an estimate written on site sloppier?',
+      a:
+        'Usually the opposite. On site, the job is right in front of you. The sloppy ones are written from memory at the end of a long day.',
+    },
+    {
+      q: 'What actually breaks the after-hours habit?',
+      a:
+        'Writing the estimate before you leave the job, not after you get home. Willpower alone does not survive a busy week, so use tools that make writing it on site realistic.',
+    },
+  ],
 };
 
 export function Body() {

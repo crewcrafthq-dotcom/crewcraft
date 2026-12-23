@@ -9,6 +9,23 @@ export const meta: PostMeta = {
   published: '2026-08-20',
   readingMinutes: 5,
   topic: 'Winning work',
+  faq: [
+    {
+      q: 'Why do homeowners ghost estimates?',
+      a:
+        'Usually because they are stalled, not because they said no. Life got busy, they are waiting on other quotes, they have a question they feel dumb asking, or the next step is not obvious.',
+    },
+    {
+      q: 'How many times should you follow up on a quote?',
+      a:
+        'Twice: once around day 3, and again between day 7 and 10. Keep it short and kind, then stop. You are jogging a memory, not applying pressure.',
+    },
+    {
+      q: 'Why automate the follow-up?',
+      a:
+        'Because on a busy week follow-ups are the first thing dropped, even though they are the cheapest revenue you have: the work is done and the estimate is already written.',
+    },
+  ],
 };
 
 export function Body() {

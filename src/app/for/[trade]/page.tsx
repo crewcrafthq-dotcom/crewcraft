@@ -46,9 +46,12 @@ export default function TradePage({ params }: { params: { trade: string } }) {
   const section = TRADE_SECTIONS[trade];
   const theme = getTheme(trade);
   const others = TRADES.filter((t) => t !== trade);
-  // This trade's Field Guide articles plus the all-trades ones — internal
-  // links both ways (guide posts link back here via their trade tag).
-  const guides = BLOG_POSTS.filter(({ meta }) => !meta.trade || meta.trade === trade).slice(0, 3);
+  // This trade's own Field Guide articles first, all-trades ones only as filler —
+  // internal links both ways (guide posts link back here via their trade tag).
+  const guides = [
+    ...BLOG_POSTS.filter(({ meta }) => meta.trade === trade),
+    ...BLOG_POSTS.filter(({ meta }) => !meta.trade),
+  ].slice(0, 3);
 
   const faqJsonLd = {
     '@context': 'https://schema.org',

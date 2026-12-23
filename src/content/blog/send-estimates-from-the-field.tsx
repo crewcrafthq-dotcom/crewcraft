@@ -9,6 +9,23 @@ export const meta: PostMeta = {
   published: '2026-08-29',
   readingMinutes: 6,
   topic: 'Workflow',
+  faq: [
+    {
+      q: 'Can you send an estimate without a laptop?',
+      a:
+        'Yes. Describe the job in a sentence, typed or dictated, check the priced draft on your phone, and send it from the same screen.',
+    },
+    {
+      q: 'Why not just email the estimate tonight?',
+      a:
+        'Every hour after the visit is time for the homeowner to think about the other bids or forget yours. Written from memory after a full day, it is also where prices get guessed and line items get forgotten.',
+    },
+    {
+      q: 'Is it faster to photograph the job than describe it?',
+      a:
+        'For a data plate, a panel or a roof section, yes. A photo is faster than a sentence and more accurate than memory.',
+    },
+  ],
 };
 
 export function Body() {

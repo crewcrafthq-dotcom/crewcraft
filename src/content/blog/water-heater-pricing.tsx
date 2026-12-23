@@ -10,6 +10,23 @@ export const meta: PostMeta = {
   readingMinutes: 6,
   trade: 'plumbing',
   topic: 'Pricing',
+  faq: [
+    {
+      q: 'What goes into the price of a water heater replacement?',
+      a:
+        'The unit, the labor the customer does not see, the code items the job may need, and haul-off, permit and small parts. Itemize them, because those lines are your defense against a cheaper quote that left them out.',
+    },
+    {
+      q: 'Should I quote tank or tankless?',
+      a:
+        'Quote both side by side, as a good/better/best choice. Price tankless with the gas line and venting upgrades it usually needs, or you win the signature and lose the profit.',
+    },
+    {
+      q: 'Does the cheapest water heater quote win?',
+      a:
+        'Not necessarily. Speed wins this job more than price does, because customers with no hot water hire whoever makes the problem feel handled first.',
+    },
+  ],
 };
 
 export function Body() {

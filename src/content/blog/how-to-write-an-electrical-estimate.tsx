@@ -10,6 +10,23 @@ export const meta: PostMeta = {
   readingMinutes: 6,
   topic: 'How-to',
   trade: 'electrical',
+  faq: [
+    {
+      q: 'What should an electrical estimate include?',
+      a:
+        'A plain scope, then separate lines for labor, the panel, breakers, grounding and the permit. Add your load assumptions and license number, and offer tiers when the job allows it.',
+    },
+    {
+      q: 'Should a license number go on an electrical estimate?',
+      a:
+        'Yes. Much of what a homeowner is buying on electrical work is confidence that you are the real thing, and your license number on the document is part of what closes the job.',
+    },
+    {
+      q: 'Why write load assumptions on the quote?',
+      a:
+        'Because plans change. A line such as “Panel sized for current load; EV charger circuit quoted separately” prevents an argument later, when the assumption gets tested.',
+    },
+  ],
 };
 
 export function Body() {

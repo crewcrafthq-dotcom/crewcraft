@@ -10,6 +10,23 @@ export const meta: PostMeta = {
   readingMinutes: 6,
   trade: 'electrical',
   topic: 'Estimates',
+  faq: [
+    {
+      q: 'What belongs in a 200A panel upgrade quote?',
+      a:
+        'The panel by brand and model, any new service entrance, utility coordination, grounding to current code, AFCI/GFCI breakers, the permit and inspection, and circuit relabeling, with your assumptions in writing.',
+    },
+    {
+      q: 'Do you need a load calculation before quoting a panel upgrade?',
+      a:
+        'Run one before you commit to a number. It tells you whether the house actually needs 200A and whether that will still pass inspection once an EV charger is added.',
+    },
+    {
+      q: 'Why explain the day of the panel upgrade?',
+      a:
+        'Because the homeowner’s hidden worry is how long the power will be off. Answering it in the estimate, for example 4–8 hours without service, builds trust.',
+    },
+  ],
 };
 
 export function Body() {

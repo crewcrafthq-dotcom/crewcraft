@@ -9,6 +9,23 @@ export const meta: PostMeta = {
   published: '2026-08-20',
   readingMinutes: 5,
   topic: 'Getting paid',
+  faq: [
+    {
+      q: 'How much deposit should a contractor ask for?',
+      a:
+        'Roughly what you would lose if the customer vanished the night before the job. That is commonly 30–50% on equipment replacements, and 10–33% up front with progress payments on multi-day projects.',
+    },
+    {
+      q: 'Is there a legal limit on contractor deposits?',
+      a:
+        'In some states, yes. California limits home improvement down payments to $1,000 or 10% of the contract price, whichever is less, and several other states regulate deposits too. Check your state licensing board before you pick a number.',
+    },
+    {
+      q: 'Where should deposit terms be written?',
+      a:
+        'On the estimate the customer signs, not in a conversation. One line such as “50% deposit schedules the job; balance due on completion” settles it before anyone picks up a tool.',
+    },
+  ],
 };
 
 export function Body() {

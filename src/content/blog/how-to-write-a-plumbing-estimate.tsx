@@ -10,6 +10,23 @@ export const meta: PostMeta = {
   readingMinutes: 6,
   topic: 'How-to',
   trade: 'plumbing',
+  faq: [
+    {
+      q: 'How do you write a plumbing estimate?',
+      a:
+        'Scope the job in one sentence, then break it into priced lines. Keep labor and materials separate, put your assumptions in writing, show tank and tankless side by side when it is relevant, and end with a link to sign and pay a deposit.',
+    },
+    {
+      q: 'Should labor and materials be priced separately?',
+      a:
+        'Always. A single lump sum invites comparison shopping, while itemized lines make your estimate the reference the others get judged against.',
+    },
+    {
+      q: 'How do you make a plumbing estimate easy to accept?',
+      a:
+        'End it with a link to e-sign and pay a deposit, not “call me to schedule.” Every extra step between “sounds good” and “signed” is a chance for the job to go quiet.',
+    },
+  ],
 };
 
 export function Body() {
