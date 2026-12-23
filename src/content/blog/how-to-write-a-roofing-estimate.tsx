@@ -14,17 +14,17 @@ export const meta: PostMeta = {
     {
       q: 'How should a roofing estimate be priced?',
       a:
-        'By the square rather than by the project. Square-based pricing is what an adjuster expects to see and what lets you justify the total line by line instead of defending one lump sum.',
+        'By the square. Price tear-off labor and shingles per square, with flashing and decking as their own lines. It is what an adjuster expects to see, and it makes your number defensible.',
     },
     {
-      q: 'What should a roofing estimate document?',
+      q: 'Should a roofing estimate include photos?',
       a:
-        'Photographs, not adjectives. “Significant damage” persuades nobody; a captioned photo of the condition does, with both the adjuster and the homeowner.',
+        'Yes. “Storm damage to the north slope” is an opinion; a captioned photo of the hail hits is documentation. Show whatever can be shown instead of described.',
     },
     {
       q: 'Should insurance-covered work be separated from the rest?',
       a:
-        'Yes. Break out what insurance typically covers versus what it does not, so the homeowner can see which part of the number is theirs before they are surprised by it.',
+        'Yes. Code-required upgrades, extra decking and disposal fees get argued about most, so name them separately from the base tear-off. That gives you something concrete to point to.',
     },
   ],
 };

@@ -13,17 +13,17 @@ export const meta: PostMeta = {
     {
       q: 'Why do homeowners ghost estimates?',
       a:
-        'Silence usually is not rejection. It is a homeowner who meant to reply, got busy and never did — which is why the fix is a follow-up rather than a lower price.',
+        'Usually because they are stalled, not because they said no. Life got busy, they are waiting on other quotes, they have a question they feel dumb asking, or the next step is not obvious.',
     },
     {
       q: 'How many times should you follow up on a quote?',
       a:
-        'Twice. Touch one at around day three, touch two between day seven and ten. Beyond that you are not persuading anyone, you are just visible.',
+        'Twice: once around day 3, and again between day 7 and 10. Keep it short and kind, then stop. You are jogging a memory, not applying pressure.',
     },
     {
       q: 'Why automate the follow-up?',
       a:
-        'Because you will not do it by hand. Following up depends on remembering, on a day spent on other people\'s jobs, so the quotes that most need chasing are the ones that quietly go cold.',
+        'Because on a busy week follow-ups are the first thing dropped, even though they are the cheapest revenue you have: the work is done and the estimate is already written.',
     },
   ],
 };

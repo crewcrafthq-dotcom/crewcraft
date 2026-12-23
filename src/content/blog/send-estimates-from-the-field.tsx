@@ -13,17 +13,17 @@ export const meta: PostMeta = {
     {
       q: 'Can you send an estimate without a laptop?',
       a:
-        'Yes — describe the job the way you would say it, check the numbers rather than building them from zero, and send from the same screen. The whole sequence works standing up, one-handed.',
+        'Yes. Describe the job in a sentence, typed or dictated, check the priced draft on your phone, and send it from the same screen.',
     },
     {
-      q: 'What does “I\'ll email it tonight” actually cost?',
+      q: 'Why not just email the estimate tonight?',
       a:
-        'The jobs where someone else quoted first. Urgency fades once the homeowner is no longer standing next to the problem, and a quote that arrives days later competes against ones that did not wait.',
+        'Every hour after the visit is time for the homeowner to think about the other bids or forget yours. Written from memory after a full day, it is also where prices get guessed and line items get forgotten.',
     },
     {
       q: 'Is it faster to photograph the job than describe it?',
       a:
-        'Often, yes. When the situation is quicker to show than to write, photos replace typing and the draft comes back from the pictures instead.',
+        'For a data plate, a panel or a roof section, yes. A photo is faster than a sentence and more accurate than memory.',
     },
   ],
 };

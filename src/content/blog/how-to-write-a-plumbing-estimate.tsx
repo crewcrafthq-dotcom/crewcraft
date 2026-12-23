@@ -14,17 +14,17 @@ export const meta: PostMeta = {
     {
       q: 'How do you write a plumbing estimate?',
       a:
-        'Scope the job in one sentence, then break that sentence into priced lines. Keep labour and materials separate, write your assumptions down, give options where tank-versus-tankless applies, and finish with a way to accept that takes seconds.',
+        'Scope the job in one sentence, then break it into priced lines. Keep labor and materials separate, put your assumptions in writing, show tank and tankless side by side when it is relevant, and end with a link to sign and pay a deposit.',
     },
     {
-      q: 'Should labour and materials be priced separately?',
+      q: 'Should labor and materials be priced separately?',
       a:
-        'Always. A single combined number invites straight price comparison, while separated lines show the customer what they are actually buying and let you defend each part.',
+        'Always. A single lump sum invites comparison shopping, while itemized lines make your estimate the reference the others get judged against.',
     },
     {
-      q: 'How do you get a plumbing estimate signed the same day?',
+      q: 'How do you make a plumbing estimate easy to accept?',
       a:
-        'Make accepting a 30-second action rather than a phone call. If saying yes needs the homeowner to ring you back during working hours, you have added a delay the job may not survive.',
+        'End it with a link to e-sign and pay a deposit, not “call me to schedule.” Every extra step between “sounds good” and “signed” is a chance for the job to go quiet.',
     },
   ],
 };

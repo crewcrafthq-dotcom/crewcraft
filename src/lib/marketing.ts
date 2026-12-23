@@ -218,12 +218,12 @@ export interface TradePageContent {
  */
 export const TRADE_PAGES: Record<Trade, TradePageContent> = {
   hvac: {
-    metaTitle: 'HVAC Estimating Software & Apps for Contractors',
+    metaTitle: 'HVAC Estimate App & Estimating Software',
     metaDescription:
-      'HVAC estimating software that quotes changeouts in a minute. AI line items, branded PDFs, e-sign, deposits and tune-up reminders — $29/mo flat.',
-    h1: 'HVAC estimating software that quotes the changeout in a minute',
+      'HVAC estimate app for changeouts, repairs and tune-ups. Describe the job on your phone, send a branded quote, get it signed. 3 free, then $29/mo flat.',
+    h1: 'The HVAC estimate app for quoting changeouts from the driveway',
     intro:
-      'Describe the job the way you’d tell your helper — “3-ton condenser and coil, reconnect the lineset, haul off the old unit” — and Toolbelt drafts the labor and materials, prices it from your rates, and sends a branded estimate the homeowner can e-sign and pay a deposit on. From the driveway, before the competition calls back.',
+      'Describe the job the way you’d tell your helper — “3-ton condenser and coil, reconnect the lineset, haul off the old unit” — and Toolbelt drafts the labor and materials, prices it from your rates, and sends a branded estimate the homeowner can e-sign and pay a deposit on. It’s HVAC estimating software built for your phone, so the quote goes out before the competition calls back.',
     kitName: 'The Changeout Kit',
     steps: [
       {
@@ -240,6 +240,22 @@ export const TRADE_PAGES: Record<Trade, TradePageContent> = {
       },
     ],
     faq: [
+      {
+        q: 'Do I need to download the HVAC estimate app?',
+        a: 'No. Toolbelt runs in your phone’s browser, so there’s no app store involved. Add it to your home screen and it opens full-screen like any other app. It works on a tablet or the office computer too.',
+      },
+      {
+        q: 'Is there a free HVAC estimating app?',
+        a: 'Your first 3 estimates in Toolbelt are free, with no card. After that it’s $29/mo flat for unlimited estimates, invoices, e-sign and payments.',
+      },
+      {
+        q: 'Where do the prices on an HVAC estimate come from?',
+        a: 'From you, wherever you’ve saved them. Labor uses your hourly rate, and lines that match your price book use your saved price. Anything else gets a suggested starting price for you to check and edit before it goes out. Totals are calculated in code, not by the AI.',
+      },
+      {
+        q: 'Does it do duct takeoffs or Manual J load calculations?',
+        a: 'No. Toolbelt is for jobs you can describe in a sentence or a photo: changeouts, repairs and tune-ups. If you’re bidding commercial ductwork off drawings, you want takeoff software instead.',
+      },
       {
         q: 'Does it handle repairs and maintenance, or just changeouts?',
         a: 'All of it. Capacitors, blower motors, refrigerant charges, tune-ups — the AI knows how HVAC work splits into labor and materials, and your price book keeps the numbers yours.',

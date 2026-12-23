@@ -13,17 +13,17 @@ export const meta: PostMeta = {
     {
       q: 'Why do contractors end up writing estimates at night?',
       a:
-        'Because the quote is postponed at the job, where all the information is, and reconstructed later from memory at the kitchen table. The evening is where the deferred work lands, not where it starts.',
+        'Because writing one takes focus, and a job site does not give you much between calls. So it gets pushed to after dinner and done tired, from memory. It is a tool problem, not a discipline problem.',
     },
     {
-      q: 'Isn\'t an estimate written on site sloppier?',
+      q: 'Is an estimate written on site sloppier?',
       a:
-        'Generally the opposite. Written while you are still looking at the job it reflects what is actually there, whereas the version typed at 9pm is assembled from notes and recollection.',
+        'Usually the opposite. On site, the job is right in front of you. The sloppy ones are written from memory at the end of a long day.',
     },
     {
       q: 'What actually breaks the after-hours habit?',
       a:
-        'Writing and sending the quote before you leave the driveway. Deciding to “be more disciplined” does not survive a bad day; removing the step that has to happen later does.',
+        'Writing the estimate before you leave the job, not after you get home. Willpower alone does not survive a busy week, so use tools that make writing it on site realistic.',
     },
   ],
 };

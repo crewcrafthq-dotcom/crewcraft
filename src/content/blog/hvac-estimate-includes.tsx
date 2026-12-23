@@ -14,17 +14,17 @@ export const meta: PostMeta = {
     {
       q: 'What should a professional HVAC estimate include?',
       a:
-        'A scope of work in homeowner English, labour and materials separated, an explicit list of what is not included, and the company details that signal a real business — licence, insurance, contact.',
+        'A plain-English scope, itemized labor and materials, equipment model numbers and efficiency ratings, exclusions, deposit terms, an expiration date, your license and contact details, and a way to sign.',
     },
     {
       q: 'Should an HVAC estimate say what is not included?',
       a:
-        'Yes. The exclusions line prevents more arguments than any amount of detail inside the price, because it settles expectations before the work starts rather than after.',
+        'Yes. Common exclusions are electrical service upgrades, duct modifications, drywall repair and separately billed permit fees. One honest paragraph saves an ugly conversation later.',
     },
     {
       q: 'Is it better to quote one price or three options?',
       a:
-        'Three versions rather than one. At replacement prices a homeowner wants to choose rather than be told, and options move the conversation from “is this too much” to “which one”.',
+        'Three. A good/better/best estimate changes the homeowner’s question from “should I hire him?” to “which one should I pick?”',
     },
   ],
 };

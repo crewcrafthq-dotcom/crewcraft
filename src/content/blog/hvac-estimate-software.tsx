@@ -68,7 +68,7 @@ export function Body() {
       </p>
 
       <p>
-        See it work on your own changeout: <a href="/for/hvac">Toolbelt for HVAC</a> walks through
+        See it work on your own changeout: <a href="/for/hvac">Toolbelt’s HVAC estimate app</a> walks through
         what’s built specifically for the trade, or jump straight to
         <a href="/blog/how-to-write-an-hvac-estimate">how to write an HVAC estimate</a> if you
         want the manual version first. Free on three real jobs, no card.

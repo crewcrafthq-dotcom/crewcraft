@@ -13,12 +13,12 @@ export const meta: PostMeta = {
     {
       q: 'How much deposit should a contractor ask for?',
       a:
-        'Size it to your real exposure. Commonly 30–50% on equipment-heavy jobs, and staged draws rather than one lump on larger ones — the deposit is there to cover what you have to buy before you get paid.',
+        'Roughly what you would lose if the customer vanished the night before the job. That is commonly 30–50% on equipment replacements, and 10–33% up front with progress payments on multi-day projects.',
     },
     {
       q: 'Is there a legal limit on contractor deposits?',
       a:
-        'In several states, yes. Caps are written as a dollar figure or a share of the contract — $1,000 or 10% is a common form — so check your own state\'s rule before you settle on a number.',
+        'In some states, yes. California limits home improvement down payments to $1,000 or 10% of the contract price, whichever is less, and several other states regulate deposits too. Check your state licensing board before you pick a number.',
     },
     {
       q: 'Where should deposit terms be written?',

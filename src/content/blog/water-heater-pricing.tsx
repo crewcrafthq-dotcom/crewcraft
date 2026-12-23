@@ -14,17 +14,17 @@ export const meta: PostMeta = {
     {
       q: 'What goes into the price of a water heater replacement?',
       a:
-        'Four things: the unit itself, labour the customer cannot see, the code items that surprise people, and haul-off, permit and the small stuff. Showing them as separate lines is what defends a price that is higher than the next quote.',
+        'The unit, the labor the customer does not see, the code items the job may need, and haul-off, permit and small parts. Itemize them, because those lines are your defense against a cheaper quote that left them out.',
     },
     {
       q: 'Should I quote tank or tankless?',
       a:
-        'Quote both, side by side, as options rather than as an argument. Letting the homeowner choose between two priced paths converts better than talking them into one.',
+        'Quote both side by side, as a good/better/best choice. Price tankless with the gas line and venting upgrades it usually needs, or you win the signature and lose the profit.',
     },
     {
       q: 'Does the cheapest water heater quote win?',
       a:
-        'Usually not — speed wins this job more often than price does. Water heater failures are urgent, and the quote that arrives first is frequently the one that gets accepted.',
+        'Not necessarily. Speed wins this job more than price does, because customers with no hot water hire whoever makes the problem feel handled first.',
     },
   ],
 };
