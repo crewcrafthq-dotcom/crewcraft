@@ -131,8 +131,14 @@ React-`cache()`d so that costs no extra query. The fail-soft path for a missing 
 its write without `grace_until`) is now belt-and-braces — 0011 is applied —
 but keep it: it is what makes the next schema change safe to deploy ahead of
 the SQL.
-**The Stripe dashboard must be subscribed to `invoice.payment_failed` and
-`invoice.payment_succeeded`** or none of this fires.
+The grace window also opens off `customer.subscription.updated`, but **the
+dunning email needs the Stripe dashboard subscribed to `invoice.payment_failed`**
+(and `invoice.payment_succeeded`). Get an invoice's subscription through
+`invoiceSubscriptionId` (`src/lib/stripe-invoice.ts`), never
+`invoice.subscription` — Stripe moved that field, and reading the old one meant
+the email silently never sent. A decline on a first payment
+(`billing_reason === 'subscription_create'`) is skipped on purpose. Covered by
+`src/app/api/stripe/webhook/route.test.ts`, which posts signed events.
 
 **Security (July 2026):** password login goes through `/api/auth/login` with
 DB-backed rate limiting (`rate_events`, migration 0009 — fails OPEN if the

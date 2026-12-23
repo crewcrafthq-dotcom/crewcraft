@@ -451,8 +451,8 @@ interface PaymentFailedArgs {
 /**
  * Dunning email: the renewal was declined. The tone is deliberately calm —
  * this is nearly always an expired card, not someone walking away — and the
- * one thing it has to communicate is that nothing has been switched off yet
- * and exactly when that changes.
+ * first one has to communicate that nothing has been switched off yet and exactly
+ * when that changes. The final one says the card needs updating now.
  */
 export function paymentFailedEmailHtml({
   businessName,
@@ -472,14 +472,17 @@ export function paymentFailedEmailHtml({
           'foreign charge, so it usually takes about a minute to sort out.',
       ) +
       paragraph(
-        deadline
-          ? `<strong>Nothing has been switched off.</strong> Your estimates, invoices and ` +
-            `everything on the belt keep working until <strong>${escapeHtml(deadline)}</strong>. ` +
-            (isFinal
-              ? 'This was the last automatic attempt, so the card needs updating before then.'
-              : 'We’ll try the card again automatically before then.')
-          : '<strong>Nothing has been switched off</strong> — update the card and the ' +
-            'renewal goes through on the next attempt.',
+        // No date on the final notice: Stripe may cancel the subscription as
+        // soon as retries run out, which ends Pro before the grace deadline.
+        isFinal
+          ? 'That was the last automatic attempt. <strong>Update your card now to keep Pro</strong> — ' +
+            'we won’t try it again on our own.'
+          : deadline
+            ? `<strong>Nothing has been switched off.</strong> Your estimates, invoices and ` +
+              `everything on the belt keep working until <strong>${escapeHtml(deadline)}</strong>. ` +
+              'We’ll try the card again automatically before then.'
+            : '<strong>Nothing has been switched off</strong> — update the card and the ' +
+              'renewal goes through on the next attempt.',
       ) +
       button({ href: billingUrl, label: 'Update payment method', accent, accentFg }) +
       paragraph(
