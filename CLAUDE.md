@@ -191,6 +191,17 @@ claim, so read the post before writing one. `/feed.xml` is generated from
 Posts from 2026-08-31 to 2026-11-01 run on a strict **every-2-days** cadence
 (32 of them); adding one inside that range means re-spacing the run, not
 doubling up on a date.
+
+**HVAC search pages (Dec 2026).** Search Console showed `/for/hvac` closest to
+page one, so it carries HVAC-only sections (`HvacExtras`): a free calculator
+(`src/lib/hvac-calc.ts`, runs on `computeTotals`, unit-tested), real app
+screens and an app-type table. `/for/hvac/crm` targets "hvac crm" and states
+what Toolbelt does NOT do (dispatch, QuickBooks sync, contact import, team
+logins); if one of those ships, update its `LIMITS` and `FAQ` together.
+`public/screens/*.webp` are photos of the shipped UI with made-up customers.
+Never use real customer data, and rename the file when replacing one: the
+service worker caches images by URL.
+
 `/privacy`, `/terms`. Google Ads signup conversion fires from `/onboarding`
 (`SignupConversion`) once `NEXT_PUBLIC_GOOGLE_ADS_SIGNUP_LABEL` is set.
 

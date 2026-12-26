@@ -12,6 +12,7 @@ const PRODUCT = [
 ];
 const TRADES = [
   { label: 'HVAC', href: '/for/hvac' },
+  { label: 'HVAC CRM', href: '/for/hvac/crm' },
   { label: 'Plumbing', href: '/for/plumbing' },
   { label: 'Electrical', href: '/for/electrical' },
   { label: 'Roofing', href: '/for/roofing' },
