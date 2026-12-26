@@ -7,6 +7,7 @@ import {
   jobsDigestEmailHtml,
   reminderEmailHtml,
   reviewRequestEmailHtml,
+  SERVICE_REMINDER_COPY,
   serviceReminderEmailHtml,
 } from '@/lib/email/templates';
 import { pruneRateEvents } from '@/lib/rate-limit';
@@ -229,8 +230,9 @@ export async function GET(request: NextRequest) {
         await sendAppEmail({
           to: r.customer_email,
           fromName: business.name,
-          subject: `Time for your seasonal tune-up — ${business.name}`,
+          subject: `${SERVICE_REMINDER_COPY[business.trade].headline} — ${business.name}`,
           html: serviceReminderEmailHtml({
+            trade: business.trade,
             businessName: business.name,
             customerName: r.customer_name,
             phone: business.phone,

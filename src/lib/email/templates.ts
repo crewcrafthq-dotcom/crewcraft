@@ -1,3 +1,4 @@
+import type { Trade } from '@/lib/types';
 import { money, shortDate } from '@/lib/format';
 
 /**
@@ -253,7 +254,28 @@ function escapeHtml(s: string): string {
 
 // ── Seasonal tune-up reminder (service_reminders cron) ──────────────────
 
+/** A roofer's customer doesn't get "a tune-up keeps the system efficient". */
+export const SERVICE_REMINDER_COPY: Record<Trade, { headline: string; why: string }> = {
+  hvac: {
+    headline: 'Time for your seasonal tune-up',
+    why: 'a seasonal tune-up keeps the system efficient, catches small problems before they’re big ones, and protects the warranty.',
+  },
+  plumbing: {
+    headline: 'Time for your plumbing check',
+    why: 'a quick check catches slow leaks and worn shut-offs early, and it’s a good time to flush the water heater.',
+  },
+  electrical: {
+    headline: 'Time for your electrical check',
+    why: 'a quick check catches loose connections and worn breakers before they turn into a bigger problem.',
+  },
+  roofing: {
+    headline: 'Time for your roof check',
+    why: 'a quick look catches lifted shingles and worn flashing before they turn into a leak.',
+  },
+};
+
 interface ServiceReminderArgs {
+  trade: Trade;
   businessName: string;
   customerName: string;
   phone: string | null;
@@ -262,6 +284,7 @@ interface ServiceReminderArgs {
 }
 
 export function serviceReminderEmailHtml({
+  trade,
   businessName,
   customerName,
   phone,
@@ -272,12 +295,12 @@ export function serviceReminderEmailHtml({
   const call = phone
     ? paragraph(`Call or text <strong>${escapeHtml(phone)}</strong> and we’ll get you on the schedule.`)
     : paragraph('Reply to this email and we’ll get you on the schedule.');
+  const copy = SERVICE_REMINDER_COPY[trade];
   return emailShell(
-    heading('Time for your seasonal tune-up') +
+    heading(copy.headline) +
       paragraph(
         `${hi}<br/><br/>
-        It's been a while since your last service — a seasonal tune-up keeps the system efficient,
-        catches small problems before they're big ones, and protects the warranty.`,
+        It’s been a while since your last service — ${copy.why}`,
       ) +
       call +
       signoff(businessName),

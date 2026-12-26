@@ -23,6 +23,7 @@ reports, and a storm/emergency lead page with instant auto-replies.
 - [HVAC](https://crewcraftapp.com/for/hvac): HVAC estimate app, free estimate calculator, and which type of HVAC app fits
 - [HVAC CRM](https://crewcraftapp.com/for/hvac/crm): customer history, equipment log and tune-up reminders for small HVAC shops, and what it does not do
 - [Plumbing](https://crewcraftapp.com/for/plumbing): plumbing estimate & invoice app
+- [Plumbing CRM](https://crewcraftapp.com/for/plumbing/crm): after-hours requests, installed equipment, permits and overdue invoices for small plumbing shops
 - [Electrical](https://crewcraftapp.com/for/electrical): electrical estimating software
 - [Roofing](https://crewcraftapp.com/for/roofing): roofing estimates, supplements, photo reports
 - [Field Guide](https://crewcraftapp.com/blog): practical guides on estimating, pricing, deposits and follow-ups for the trades

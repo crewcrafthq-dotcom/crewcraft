@@ -111,7 +111,11 @@ agenda + evening "tomorrow's jobs" digest via cron), Equipment & Filter Log
 email), Seasonal Tune-Up Reminders (`/apps/service-reminders`, cron emails
 customer + rolls next_due forward), Storm/Emergency Lead Page
 (`/apps/lead-page` manager + public `/r/[lead_token]` form → instant
-auto-reply + lead email + inbox; honeypot + per-IP rate limit). Cron
+auto-reply + lead email + inbox; honeypot + per-IP rate limit; `WebsiteButton`
+gives contractors paste-in HTML for their own site, built in `src/lib/embed.ts`,
+and those leads are saved with `source: 'website'`. Its optional "Powered by
+Toolbelt" link stays brand-only and visible: keyword anchors in embeds are link
+spam to Google). Cron
 `/api/cron/reminders` now runs 6 passes, each guarded so one failing pass
 never kills the rest.
 
@@ -170,7 +174,7 @@ hooks or commands, just instructions; its Naver phase is irrelevant here and
 self-gates. See that directory's `VENDORED.md` for provenance and what it was
 checked for. Legal pages:
 
-**Field Guide (`src/content/blog`, 64 posts).** Adding a post = a file plus an
+**Field Guide (`src/content/blog`, 65 posts).** Adding a post = a file plus an
 import and an array entry in `index.ts`; sitemap, JSON-LD and the index page
 pick it up automatically. Two rules that are easy to break: **one keyword per
 post** — the first 32 posts all target estimates/estimating software and that
@@ -184,7 +188,7 @@ check the *rendered* HTML, not the source, since two have overrun before.
 `PostMeta.faq[]` drives both the `FAQPage` JSON-LD and the visible
 “Common questions” block from one source — never emit one without the other,
 since markup asserting answers the page does not show is what gets rich
-results pulled. 23 of 64 posts carry it (the question-shaped ones); an answer
+results pulled. 24 of 65 posts carry it (the question-shaped ones); an answer
 must restate something the body already argues rather than introduce a new
 claim, so read the post before writing one. `/feed.xml` is generated from
 `BLOG_POSTS` too and needs no upkeep.
@@ -195,9 +199,12 @@ doubling up on a date.
 **HVAC search pages (Dec 2026).** Search Console showed `/for/hvac` closest to
 page one, so it carries HVAC-only sections (`HvacExtras`): a free calculator
 (`src/lib/hvac-calc.ts`, runs on `computeTotals`, unit-tested), real app
-screens and an app-type table. `/for/hvac/crm` targets "hvac crm" and states
-what Toolbelt does NOT do (dispatch, QuickBooks sync, contact import, team
-logins); if one of those ships, update its `LIMITS` and `FAQ` together.
+screens and an app-type table. `/for/hvac/crm` and `/for/plumbing/crm`
+target "<trade> crm" through one layout (`TradeCrmPage`), but the words,
+records, FAQ and screenshots must stay genuinely different per trade: swapped
+trade names are what Google calls doorway pages. Each states what Toolbelt does
+NOT do (dispatch, QuickBooks sync, contact import, team logins); if one of
+those ships, update every page's `limits` and `faq` together.
 `public/screens/*.webp` are photos of the shipped UI with made-up customers.
 Never use real customer data, and rename the file when replacing one: the
 service worker caches images by URL.

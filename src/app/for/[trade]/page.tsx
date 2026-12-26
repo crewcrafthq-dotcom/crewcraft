@@ -143,6 +143,18 @@ export default function TradePage({ params }: { params: { trade: string } }) {
 
         {trade === 'hvac' ? <HvacExtras /> : null}
 
+        {trade === 'plumbing' ? (
+          <section className="mx-auto max-w-6xl px-5 pb-12 sm:px-6 sm:pb-16">
+            <Link
+              href="/for/plumbing/crm"
+              className="group inline-flex items-center gap-1.5 font-semibold text-accent-bright transition hover:brightness-110"
+            >
+              Need customer and water heater history too? See the plumbing CRM
+              <ArrowRight className="h-4 w-4 flex-none transition duration-150 group-hover:translate-x-0.5" />
+            </Link>
+          </section>
+        ) : null}
+
         {/* the trade's belt */}
         <section className="bg-paper-850">
           <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">

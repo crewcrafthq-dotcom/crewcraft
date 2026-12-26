@@ -19,21 +19,30 @@ const clip = (v: unknown, max: number) => String(v ?? '').trim().slice(0, max);
  * insert only. The homeowner gets an instant auto-reply; the contractor gets
  * the lead by email the same second.
  */
-export async function submitLead(token: string, formData: FormData): Promise<void> {
+export async function submitLead(
+  token: string,
+  source: 'lead-page' | 'website',
+  formData: FormData,
+): Promise<void> {
+  // Bound on the server, but it comes back through the client: re-check it.
+  const from = source === 'website' ? 'website' : 'lead-page';
+  // Keep the tag across the retry, or a typo would lose where they came from.
+  const back = (query: string) => `/r/${token}?${query}${from === 'website' ? '&from=website' : ''}`;
+
   // Honeypot: real people never fill a hidden "website" field.
   if (String(formData.get('website') ?? '').trim() !== '') {
-    redirect(`/r/${token}?sent=1`); // pretend success; bots learn nothing
+    redirect(back('sent=1')); // pretend success; bots learn nothing
   }
 
   const ip = clientIp(headers());
   const { allowed } = await checkRateLimit(`lead:ip:${ip}`, 5, 60);
-  if (!allowed) redirect(`/r/${token}?error=rate`);
+  if (!allowed) redirect(back('error=rate'));
 
   const name = clip(formData.get('name'), 120);
   const phone = clip(formData.get('phone'), 40) || null;
   const email = clip(formData.get('email'), 160).toLowerCase() || null;
-  if (!name || (!phone && !email)) redirect(`/r/${token}?error=missing`);
-  if (email && !emailOk(email)) redirect(`/r/${token}?error=missing`);
+  if (!name || (!phone && !email)) redirect(back('error=missing'));
+  if (email && !emailOk(email)) redirect(back('error=missing'));
 
   const admin = createAdminClient();
   const { data: biz } = await admin
@@ -52,8 +61,8 @@ export async function submitLead(token: string, formData: FormData): Promise<voi
     message: clip(formData.get('message'), 1000) || null,
   };
 
-  const { error } = await admin.from('leads').insert({ user_id: business.user_id, ...lead });
-  if (error) redirect(`/r/${token}?error=save`);
+  const { error } = await admin.from('leads').insert({ user_id: business.user_id, source: from, ...lead });
+  if (error) redirect(back('error=save'));
   await recordRateEvent(`lead:ip:${ip}`);
 
   const theme = getTheme(business.trade);
@@ -97,5 +106,5 @@ export async function submitLead(token: string, formData: FormData): Promise<voi
     }
   }
 
-  redirect(`/r/${token}?sent=1`);
+  redirect(back('sent=1'));
 }
