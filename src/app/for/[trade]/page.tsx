@@ -5,8 +5,9 @@ import { ArrowRight, Check } from 'lucide-react';
 
 import { StartFreeButton, TrustLine } from '@/components/marketing/StartFree';
 import { EstimatePreview } from '@/components/marketing/EstimatePreview';
+import { HvacExtras } from '@/components/marketing/HvacExtras';
 import { SiteFooter } from '@/components/marketing/SiteFooter';
-import { ToolbeltLockup } from '@/components/marketing/ToolbeltLockup';
+import { SlimHeader } from '@/components/marketing/SlimHeader';
 import { MetaEvent } from '@/components/MetaEvent';
 import { ToolIcon } from '@/components/ToolIcon';
 import { TradeIcon } from '@/components/TradeIcon';
@@ -34,6 +35,15 @@ export function generateMetadata({ params }: { params: { trade: string } }): Met
     title: page.metaTitle,
     description: page.metaDescription,
     alternates: { canonical: `/for/${params.trade}` },
+    // Without this the share card falls back to the homepage's title.
+    openGraph: {
+      title: page.metaTitle,
+      description: page.metaDescription,
+      url: `/for/${params.trade}`,
+      siteName: 'Toolbelt by Crewcraft',
+      type: 'website',
+      images: ['/og.png'],
+    },
     robots: { index: true, follow: true },
   };
 }
@@ -74,21 +84,7 @@ export default function TradePage({ params }: { params: { trade: string } }) {
         params={{ content_name: `for-${trade}`, content_category: 'trade-page' }}
       />
       <div className="overflow-x-hidden">
-        {/* slim header — logo home, login, one CTA */}
-        <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5 sm:px-6">
-          <Link href="/" aria-label="Toolbelt by Crewcraft — home">
-            <ToolbeltLockup />
-          </Link>
-          <div className="flex items-center gap-3">
-            <Link
-              href="/login"
-              className="text-sm font-medium text-ink-soft transition hover:text-ink"
-            >
-              Log in
-            </Link>
-            <StartFreeButton size="md" label="Start free" withArrow={false} />
-          </div>
-        </header>
+        <SlimHeader />
 
         {/* hero */}
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-8 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:pb-20">
@@ -144,6 +140,8 @@ export default function TradePage({ params }: { params: { trade: string } }) {
             ))}
           </div>
         </section>
+
+        {trade === 'hvac' ? <HvacExtras /> : null}
 
         {/* the trade's belt */}
         <section className="bg-paper-850">

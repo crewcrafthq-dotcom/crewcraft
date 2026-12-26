@@ -96,15 +96,15 @@ export default async function CustomerDetailPage({ params }: { params: { key: st
 
         <div className="mt-5 grid grid-cols-3 gap-3 border-t border-hairline pt-4 text-center">
           <div>
-            <p className="text-lg font-bold text-ink">{money(summary.quoted)}</p>
+            <p className="text-base font-bold text-ink sm:text-lg">{money(summary.quoted)}</p>
             <p className="text-xs text-ink-mute">Quoted</p>
           </div>
           <div>
-            <p className="text-lg font-bold text-ok">{money(summary.won)}</p>
+            <p className="text-base font-bold text-ok sm:text-lg">{money(summary.won)}</p>
             <p className="text-xs text-ink-mute">Won</p>
           </div>
           <div>
-            <p className="text-lg font-bold text-accent-bright">{money(summary.collected)}</p>
+            <p className="text-base font-bold text-accent-bright sm:text-lg">{money(summary.collected)}</p>
             <p className="text-xs text-ink-mute">Collected</p>
           </div>
         </div>
@@ -132,9 +132,12 @@ export default async function CustomerDetailPage({ params }: { params: { key: st
                 </p>
                 <p className="text-sm text-ink-mute">{shortDate(doc.created_at)}</p>
               </div>
-              <span className="font-semibold text-ink">{money(doc.total)}</span>
-              <StatusBadge status={doc.status} />
-              <ArrowUpRight className="h-4 w-4 flex-none text-ink-mute opacity-0 transition group-hover:opacity-100" />
+              {/* stacked on phones: side by side they squeezed the label to "Esti…" */}
+              <span className="flex flex-none flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-4">
+                <span className="font-semibold text-ink">{money(doc.total)}</span>
+                <StatusBadge status={doc.status} />
+              </span>
+              <ArrowUpRight className="hidden h-4 w-4 flex-none text-ink-mute opacity-0 transition group-hover:opacity-100 sm:block" />
             </Link>
           );
         })}

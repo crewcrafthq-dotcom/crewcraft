@@ -12,6 +12,7 @@ import {
 import { AppShell } from '@/components/AppShell';
 import { Card } from '@/components/ui/Card';
 import { getSession } from '@/lib/auth';
+import { cn } from '@/lib/cn';
 import { buildCustomers, encodeCustomerKey, type CustomerDoc } from '@/lib/customers';
 import { money, shortDate } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
@@ -53,10 +54,10 @@ export default async function CustomersPage() {
       </div>
 
       {/* KPI strip */}
-      <div className="mb-6 grid grid-cols-3 gap-3">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Stat icon={Users2} label="Customers" value={String(customers.length)} />
         <Stat icon={ArrowUpRight} label="Repeat" value={String(repeatCount)} />
-        <Stat icon={Trophy} label="Won with them" value={money(wonTotal)} accent />
+        <Stat icon={Trophy} label="Won with them" value={money(wonTotal)} accent className="col-span-2 sm:col-span-1" />
       </div>
 
       {customers.length === 0 ? (
@@ -85,9 +86,9 @@ export default async function CustomersPage() {
                 <p className="truncate font-semibold text-ink">{c.name}</p>
                 <p className="flex flex-wrap items-center gap-x-3 text-sm text-ink-mute">
                   {c.email ? (
-                    <span className="inline-flex items-center gap-1">
-                      <Mail className="h-3.5 w-3.5" />
-                      <span className="max-w-[180px] truncate">{c.email}</span>
+                    <span className="inline-flex min-w-0 max-w-full items-center gap-1">
+                      <Mail className="h-3.5 w-3.5 flex-none" />
+                      <span className="min-w-0 max-w-[180px] truncate">{c.email}</span>
                     </span>
                   ) : null}
                   {c.phone ? (
@@ -107,11 +108,11 @@ export default async function CustomersPage() {
                 </p>
                 <p className="text-sm text-ink-mute">Last {shortDate(c.lastActivity)}</p>
               </div>
-              <div className="text-right">
+              <div className="flex-none text-right">
                 <p className="font-semibold text-ink">{money(c.won || c.quoted)}</p>
                 <p className="text-xs text-ink-mute">{c.won > 0 ? 'won' : 'quoted'}</p>
               </div>
-              <ArrowUpRight className="h-4 w-4 flex-none text-ink-mute opacity-0 transition group-hover:opacity-100" />
+              <ArrowUpRight className="hidden h-4 w-4 flex-none text-ink-mute opacity-0 sm:block transition group-hover:opacity-100" />
             </Link>
           ))}
         </Card>
@@ -136,14 +137,16 @@ function Stat({
   label,
   value,
   accent,
+  className,
 }: {
   icon: React.ComponentType<{ className?: string }>;
   label: string;
   value: string;
   accent?: boolean;
+  className?: string;
 }) {
   return (
-    <Card className="p-4">
+    <Card className={cn('p-4', className)}>
       <span
         className={
           'grid h-9 w-9 place-items-center rounded-lg ' +
