@@ -130,7 +130,8 @@ export default async function PermitsPage({
                         const advance = NEXT_STATUS[p.status];
                         return (
                           <li key={p.id} className="flex flex-wrap items-center gap-3 p-4">
-                            <span className="min-w-0 flex-1">
+                            {/* full width on phones, so the buttons drop below instead of squeezing the text */}
+                            <span className="min-w-0 flex-1 basis-full sm:basis-0">
                               <span className="flex flex-wrap items-center gap-2">
                                 <span className="text-sm font-semibold text-ink">{p.job_name}</span>
                                 <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide', CHIP[p.status])}>

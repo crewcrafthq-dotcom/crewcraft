@@ -28,7 +28,7 @@ export default async function LeadPage({
   searchParams,
 }: {
   params: { token: string };
-  searchParams: { sent?: string; error?: string };
+  searchParams: { sent?: string; error?: string; from?: string };
 }) {
   const admin = createAdminClient();
   const { data } = await admin
@@ -97,7 +97,11 @@ export default async function LeadPage({
                 </p>
               ) : null}
 
-              <form action={submitLead.bind(null, business.lead_token)} className="mt-4 space-y-4">
+              <form action={submitLead.bind(
+                  null,
+                  business.lead_token,
+                  searchParams.from === 'website' ? 'website' : 'lead-page',
+                )} className="mt-4 space-y-4">
                 {/* honeypot — hidden from people, tempting to bots */}
                 <div className="hidden" aria-hidden>
                   <label>

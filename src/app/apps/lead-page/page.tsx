@@ -4,10 +4,12 @@ import { CloudLightning, ExternalLink, Mail, PhoneCall, Trash2, TriangleAlert } 
 
 import { AppShell } from '@/components/AppShell';
 import { CopyLinkButton } from './CopyLinkButton';
+import { WebsiteButton } from './WebsiteButton';
 import { getSession } from '@/lib/auth';
 import { appUrl } from '@/lib/config';
 import { shortDate } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
+import { getTheme } from '@/lib/trades';
 import type { Lead } from '@/lib/types';
 import { deleteLead } from './actions';
 
@@ -27,6 +29,8 @@ export default async function LeadPageManager() {
 
   const migrationMissing = !business.lead_token;
   const publicUrl = migrationMissing ? '' : `${appUrl()}/r/${business.lead_token}`;
+
+  const theme = getTheme(business.trade);
 
   const supabase = createClient();
   const { data } = migrationMissing
@@ -64,7 +68,7 @@ export default async function LeadPageManager() {
       ) : (
         <>
           <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-hairline bg-paper-800 p-5 shadow-card">
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 basis-full sm:basis-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-ink-mute">Your public link</p>
               <p className="mt-1 truncate font-mono text-sm text-ink">{publicUrl}</p>
             </div>
@@ -87,6 +91,8 @@ export default async function LeadPageManager() {
             </p>
           ) : null}
 
+          <WebsiteButton leadUrl={publicUrl} accent={theme.accent} accentFg={theme.accentFg} />
+
           <h2 className="mb-2 mt-8 text-sm font-semibold uppercase tracking-wide text-ink-mute">
             Lead inbox
           </h2>
@@ -102,10 +108,14 @@ export default async function LeadPageManager() {
             <ul className="divide-y divide-hairline overflow-hidden rounded-2xl border border-hairline bg-paper-800 shadow-card">
               {leads.map((l) => (
                 <li key={l.id} className="flex flex-wrap items-start gap-3 p-4">
-                  <span className="min-w-0 flex-1">
+                  {/* full width on phones, so the buttons drop below instead of squeezing the text */}
+                  <span className="min-w-0 flex-1 basis-full sm:basis-0">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="text-sm font-semibold text-ink">{l.name}</span>
-                      <span className="text-[11px] text-ink-mute">{shortDate(l.created_at)}</span>
+                      <span className="text-[11px] text-ink-mute">
+                        {shortDate(l.created_at)}
+                        {l.source === 'website' ? ' · from your website' : ''}
+                      </span>
                     </span>
                     <span className="mt-0.5 block text-xs text-ink-soft">
                       {[l.phone, l.email, l.address].filter(Boolean).join(' · ') || 'No contact details'}

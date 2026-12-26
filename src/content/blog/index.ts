@@ -64,6 +64,7 @@ import * as contractor_warranty_terms from './contractor-warranty-terms';
 import * as how_to_respond_to_a_bad_review from './how-to-respond-to-a-bad-review';
 import * as hiring_your_first_employee_in_the_trades from './hiring-your-first-employee-in-the-trades';
 import * as quoting_ev_charger_installs from './quoting-ev-charger-installs';
+import * as past_due_invoice_email from './past-due-invoice-email';
 
 export interface BlogPost {
   meta: PostMeta;
@@ -136,6 +137,7 @@ export const BLOG_POSTS: BlogPost[] = [
   how_to_respond_to_a_bad_review,
   hiring_your_first_employee_in_the_trades,
   quoting_ev_charger_installs,
+  past_due_invoice_email,
 ].sort((a, b) => (a.meta.published < b.meta.published ? 1 : -1));
 
 export function getPost(slug: string): BlogPost | undefined {

@@ -52,7 +52,8 @@ export function Body() {
       <p>
         Three days past due. Short, warm, and carrying the invoice again — never just “payment is
         overdue.” Include the amount, the invoice number, and a link to pay. Assume it was
-        missed, because usually it was.
+        missed, because usually it was. There’s wording you can copy in{' '}
+        <a href="/blog/past-due-invoice-email">past due invoice emails</a>.
       </p>
 
       <h2>Step 3: pick up the phone</h2>

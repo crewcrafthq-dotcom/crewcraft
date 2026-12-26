@@ -121,6 +121,7 @@ function buildDoc(): string {
     push(`- [${TRADE_PAGES[trade].metaTitle}](${BASE}/for/${trade})`);
   }
   push(`- [HVAC CRM](${BASE}/for/hvac/crm): customer history, equipment log and tune-up reminders for small HVAC shops`);
+  push(`- [Plumbing CRM](${BASE}/for/plumbing/crm): after-hours requests, installed equipment, permits and overdue invoices for small plumbing shops`);
   push(`- [Field Guide](${BASE}/blog): articles for the trades`);
   push(`- [About](${BASE}/about) · [Security](${BASE}/security) · [Changelog](${BASE}/changelog)`);
   push(`- [Privacy](${BASE}/privacy) · [Terms](${BASE}/terms) · [Cookies](${BASE}/cookies)`);

@@ -23,6 +23,16 @@ interface Entry {
 // user-visible.
 const ENTRIES: Entry[] = [
   {
+    date: 'December 26, 2026',
+    title: 'A button for your own website',
+    points: [
+      'Lead Page now gives you a “Request service” button to paste into your website. Leads from it are marked in your inbox.',
+      'Yearly reminders now match your trade: plumbing, electrical and roofing customers no longer get a “tune-up” email.',
+      'Customers: totals, emails and history rows fit properly on phones.',
+      'Free HVAC estimate calculator on the HVAC page, no account needed.',
+    ],
+  },
+  {
     date: 'July 19, 2026',
     title: 'PDF downloads that actually download on phones',
     points: [

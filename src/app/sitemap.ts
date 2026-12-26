@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/for/hvac`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/for/hvac/crm`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/for/plumbing`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/for/plumbing/crm`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/for/electrical`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/for/roofing`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/blog`, changeFrequency: 'weekly', priority: 0.7 },
